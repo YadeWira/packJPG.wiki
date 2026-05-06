@@ -55,3 +55,9 @@ Use the [Issues tab](https://github.com/YadeWira/packJPG/issues). Please include
 - OS and architecture
 - A sample `.jpg` that reproduces the problem (or a description if confidentiality forbids)
 - The exact command line and the full error message
+
+---
+
+## Acknowledgement
+
+Huge thanks to **Matthias Stirner** ([@packjpg](https://github.com/packjpg)) — the original creator of packJPG. This fork stands entirely on the algorithm and codebase he authored and released as open source. See [Migration from upstream](Migration-from-upstream) for the relationship between this fork and his original repository.
