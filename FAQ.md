@@ -106,7 +106,7 @@ packJPG sits on the Pareto ratio frontier for JPEG lossless recompression.
 
 ### Is the format frozen?
 
-The v4.0 line is **format-stable since v4.0b**. v4.0c and v4.0d added no new format markers — `.pjg` output is byte-exact across v4.0b/c/d.
+The v4.0 line is **format-stable since v4.0b**. v4.0c, v4.0d and v4.0e added no new format markers — `.pjg` output is byte-exact across v4.0b/c/d/e. (v4.0e added an embedding library API and a decompression guard, but nothing that touches the on-disk format.)
 
 A future major version (v4.1 / v5.0) could introduce a format break, but none is currently planned. The ratio plateau has been confirmed empirically (see [Comparison with other tools](Comparison-with-other-tools)) so format breaks targeting better ratios aren't on the roadmap.
 

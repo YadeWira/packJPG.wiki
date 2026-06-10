@@ -12,11 +12,11 @@ The `.pjg` was made by a different major version of packJPG. The current v4.0 LT
 
 | Version byte | Made by | What to do |
 |---|---|---|
-| `0x1F` (31) | packJPG v3.1 family | Decode with v3.1d, re-encode with v4.0d, keep both `.pjg`. |
+| `0x1F` (31) | packJPG v3.1 family | Decode with v3.1d, re-encode with v4.0e, keep both `.pjg`. |
 | `0x28` (40) | v4.0 LTS family | Should work — re-download/recheck file integrity. |
 | `0x29+` | Hypothetical future major | Update packJPG to a newer version. |
 
-v4.0/v4.0a archives decode transparently under v4.0d. v4.0b/c/d archives are byte-exact equivalents — any v4.0b+ build decodes them.
+v4.0/v4.0a archives decode transparently under v4.0e. v4.0b/c/d/e archives are byte-exact equivalents — any v4.0b+ build decodes them.
 
 ---
 
@@ -28,7 +28,7 @@ The `.pjg` contains a sub-marker byte that this build doesn't recognize. Sub-mar
 - `0x01` — `-sfth` parallel format
 - `0x02` — v4.0b features (diagonal DC ctx + cross-comp DC)
 
-If you see this error against a v4.0d binary, the file is from a future format generation that hasn't been backported. Open an issue with the first 16 bytes of the file (`xxd file.pjg | head -1`).
+If you see this error against a v4.0e binary, the file is from a future format generation that hasn't been backported. Open an issue with the first 16 bytes of the file (`xxd file.pjg | head -1`).
 
 ---
 

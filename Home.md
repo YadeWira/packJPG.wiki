@@ -2,7 +2,7 @@
 
 **packJPG** is a lossless JPEG recompressor. It rewrites a `.jpg` file as a smaller `.pjg` file that decodes back to the bit-exact original JPEG. Typical reduction: 20–25 %.
 
-> **Current release:** [v4.0d (LTS)](https://github.com/YadeWira/packJPG/releases/tag/v4.0d) — speed-polish update of the v4.0 LTS line. Format unchanged from v4.0c, encode/decode 6–14 % faster, ratio identical.
+> **Current release:** [v4.0e (LTS)](https://github.com/YadeWira/packJPG/releases/tag/v4.0e) — adds an embedding **library / DLL / `.so` API** (multithreading on by default) and an optional decompression-bomb guard (`-maxout` / `pjglib_set_max_output_size`). **On-disk `.pjg` format unchanged** — output is byte-exact with v4.0b/c/d.
 
 ---
 
@@ -41,7 +41,7 @@ Use it when you need the original JPEG back later (archival, version control of 
 
 ## Status
 
-The **v4.0 line** is the current LTS. **v4.0d** is its latest update and the last with feature work. Future updates within this LTS line (v4.0e, v4.0f, …) will be bug-fix only.
+The **v4.0 line** is the current LTS and is **format-stable**: every release since v4.0b produces byte-exact `.pjg` output. **v4.0e** is the latest update — it adds the embedding library/DLL/`.so` API and a decompression-bomb guard **without changing the on-disk format**. Updates within this LTS line stay format-stable (tooling and API additions are fine; anything that would break the `.pjg` format lands in a future v4.1).
 
 Ratio plateau confirmed empirically — see [Comparison with other tools](Comparison-with-other-tools) for the numbers vs Brunsli, Lepton, and JXL.
 

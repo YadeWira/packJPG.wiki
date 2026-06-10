@@ -10,13 +10,14 @@ For full changelog prose, see [`CHANGELOG.md`](https://github.com/YadeWira/packJ
 
 | Version | Date | Highlights |
 |---|---|---|
-| [**v4.0d**](https://github.com/YadeWira/packJPG/releases/tag/v4.0d) | 2026-05-06 | Speed update: LTO, branch hints, `make pgo` / `make native` targets. -6.3 % encode / -4.2 % decode default; -14.4 % / -11.9 % with PGO. Format unchanged. **Latest release.** |
+| [**v4.0e**](https://github.com/YadeWira/packJPG/releases/tag/v4.0e) | 2026-06-10 | Embedding **library / DLL / `.so` API** (multithreading on by default; `pjglib_convert_batch`, thread controls). Optional **decompression-bomb guard** (`-maxout<MB>` CLI / `pjglib_set_max_output_size`). Self-contained Windows DLL. Format unchanged. **Latest release.** |
+| [v4.0d](https://github.com/YadeWira/packJPG/releases/tag/v4.0d) | 2026-05-06 | Speed update: LTO, branch hints, `make pgo` / `make native` targets. -6.3 % encode / -4.2 % decode default; -14.4 % / -11.9 % with PGO. Format unchanged. |
 | [v4.0c](https://github.com/YadeWira/packJPG/releases/tag/v4.0c) | 2026-04-27 | New `-fs` flag for folder-structure preservation under `-od` (caesium-clt `-RS` semantics). Format unchanged from v4.0b. |
 | [v4.0b](https://github.com/YadeWira/packJPG/releases/tag/v4.0b) | 2026-04-27 | Format simplification + diagonal DC neighbour context. Drops the v3.1d-via-legacy dispatch; new sub-marker `0x02` flags v4.0b features. **Format break vs v4.0/v4.0a.** |
 | [v4.0a](https://github.com/YadeWira/packJPG/releases/tag/v4.0a) | 2026-04-21 | Bugfix update of v4.0. |
 | [v4.0](https://github.com/YadeWira/packJPG/releases/tag/v4.0) | 2026-04-21 | Format break: cross-component lazy prediction (Cb/Cr DC uses Y's bit-length as extra context). New version byte `0x28`. |
 
-The v4.0 line is **format-stable since v4.0b**: `.pjg` files produced by v4.0b/c/d are byte-exact equivalents and decode identically across all three. v4.0d is the latest update and the last with feature work — future v4.0e+ updates within this LTS line will be bug-fix only.
+The v4.0 line is **format-stable since v4.0b**: `.pjg` files produced by v4.0b/c/d/e are byte-exact equivalents and decode identically across all four. v4.0e is the latest update; it adds the embedding library API and a decompression guard but **no format change**. Updates within this LTS line stay format-stable — anything that would break the `.pjg` format lands in a future v4.1.
 
 ---
 
@@ -53,10 +54,9 @@ The v4.0 line is **format-stable since v4.0b**: `.pjg` files produced by v4.0b/c
 
 ## Compatibility quick reference
 
-| `.pjg` file from | Decode under v4.0d | Decode under v4.0b/c | Decode under v4.0/v4.0a | Decode under v3.1d |
+| `.pjg` file from | Decode under v4.0e | Decode under v4.0b/c/d | Decode under v4.0/v4.0a | Decode under v3.1d |
 |---|:-:|:-:|:-:|:-:|
-| v4.0d | ✅ | ✅ (byte-exact) | ❌ | ❌ |
-| v4.0b/v4.0c | ✅ | ✅ | ❌ | ❌ |
+| v4.0b/c/d/e | ✅ | ✅ (byte-exact) | ❌ | ❌ |
 | v4.0/v4.0a | ✅ (transparent) | ✅ (transparent) | ✅ | ❌ |
 | v3.x | ❌ | ❌ | ❌ | ✅ |
 | v2.x | ❌ | ❌ | ❌ | ✅ (transparent) |

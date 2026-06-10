@@ -1,15 +1,15 @@
 # Migration from upstream packjpg/packJPG
 
-If you've been using the original [`packjpg/packJPG`](https://github.com/packjpg/packJPG) by Matthias Stirner (last release v2.5k) and are switching to this fork (`YadeWira/packJPG`, current LTS v4.0d), here's what changes and how to handle existing archives.
+If you've been using the original [`packjpg/packJPG`](https://github.com/packjpg/packJPG) by Matthias Stirner (last release v2.5k) and are switching to this fork (`YadeWira/packJPG`, current LTS v4.0e), here's what changes and how to handle existing archives.
 
 ---
 
 ## TL;DR
 
-- **Existing v2.5 / v3.x `.pjg` archives:** decode them with the upstream binary or with the v3.1d build of this fork, re-encode with v4.0d. Direct decode of v2.x or v3.x by v4.0d is **not supported**.
+- **Existing v2.5 / v3.x `.pjg` archives:** decode them with the upstream binary or with the v3.1d build of this fork, re-encode with v4.0e. Direct decode of v2.x or v3.x by v4.0e is **not supported**.
 - **CLI:** mostly compatible. New flags (`-th`, `-sfth`, `-fs`, `-od`, etc.) are additive; existing scripts keep working.
 - **License:** upstream is GPL-3.0; this fork is LGPL-3.0 (more permissive for static linking).
-- **Format:** v4.0d uses version byte `0x28` (= 40) plus sub-marker `0x02`. The upstream's last format used a different version byte and won't decode under v4.0d.
+- **Format:** v4.0e uses version byte `0x28` (= 40) plus sub-marker `0x02`. The upstream's last format used a different version byte and won't decode under v4.0e.
 
 ---
 
@@ -19,7 +19,7 @@ The format break between v3.1d and v4.0 was intentional — v4.0 introduced cros
 
 ### Option 1 — Two-binary workflow (recommended for big archives)
 
-Keep an old binary on hand for decode, use v4.0d for encode going forward:
+Keep an old binary on hand for decode, use v4.0e for encode going forward:
 
 ```sh
 # Decode legacy archive with old binary
@@ -35,11 +35,11 @@ The v3.1d build of this fork is available at the [v3.1d release](https://github.
 
 ```sh
 #!/bin/sh
-# Migrate a directory of legacy .pjg files to v4.0d format
+# Migrate a directory of legacy .pjg files to v4.0e format
 for old in *.pjg; do
     base="${old%.pjg}"
     /path/to/old_packJPG x "$old"        # → $base.jpg
-    /path/to/new_packJPG a -o "$base.jpg"   # → $base.pjg (v4.0d format)
+    /path/to/new_packJPG a -o "$base.jpg"   # → $base.pjg (v4.0e format)
     rm "$base.jpg"
 done
 ```
