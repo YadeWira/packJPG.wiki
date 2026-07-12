@@ -2,7 +2,9 @@
 
 **packJPG** is a lossless JPEG recompressor. It rewrites a `.jpg` file as a smaller `.pjg` file that decodes back to the bit-exact original JPEG. Typical reduction: 20–25 %.
 
-> **Current release:** [v4.0e (LTS)](https://github.com/YadeWira/packJPG/releases/tag/v4.0e) — adds an embedding **library / DLL / `.so` API** (multithreading on by default) and an optional decompression-bomb guard (`-maxout` / `pjglib_set_max_output_size`). **On-disk `.pjg` format unchanged** — output is byte-exact with v4.0b/c/d.
+> **Current release:** [v4.0f (LTS)](https://github.com/YadeWira/packJPG/releases/tag/v4.0f) — adds **native arithmetic-coded JPEG support** (SOF C9/CA, both sequential and progressive). **On-disk `.pjg` format unchanged** — output is byte-exact with v4.0b/c/d/e.
+>
+> packJPG's CLI conventions (subcommands, `-th`/`-od`/`-r`/`-fs`/`-dry`/`-ver`/etc, and release binary naming) are coordinated with the sibling lossless-recompressor projects [packMP3](https://github.com/YadeWira/packMP3) and [packPNG](https://github.com/YadeWira/packPNG).
 
 ---
 
