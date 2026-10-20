@@ -47,7 +47,9 @@ That drops EXIF/ICC/comment segments before recompression. The decompressed JPEG
 
 ### Is it safe to use on hosted images / production?
 
-For archival use, yes — the roundtrip is bit-exact and packJPG has been around since 2007. The format has been stable across the v4.0 LTS line.
+For archival use, yes — the roundtrip is bit-exact and packJPG has been around since 2007. The format has not changed since v4.0b.
+
+One caveat for archives: the `.pjg` has no checksum. A damaged file is usually rejected, but a truncated one can decode to a different JPEG without an error. Keep archives on storage or in containers that verify integrity.
 
 For serving over HTTP, no — `.pjg` isn't a browser-supported image format. Decode to `.jpg` first, or use a different format (WebP, JXL, AVIF) for web delivery.
 
@@ -77,7 +79,13 @@ For batch compression of many JPEGs, `-th<N>` is better — it parallelizes by *
 
 ### Does it work on progressive JPEGs?
 
-Yes. packJPG detects the SOF marker (`0xC0` baseline, `0xC1` extended sequential, `0xC2` progressive) and handles all three. No special flag needed.
+Yes. packJPG detects the SOF marker (`0xC0` baseline, `0xC1` extended sequential, `0xC2` progressive) and handles all three, and since v4.0f also arithmetic-coded JPEGs (`0xC9`, `0xCA`). No special flag needed.
+
+---
+
+### Which platforms does it run on?
+
+Linux x64 and ARM64 (glibc 2.35+), macOS 10.15+ (one binary for Apple Silicon and Intel), and Windows 7 SP1+ (x86 and x64). All release binaries include JPEG-LS. A `.pjg` made on one platform is byte-identical to the one made on any other.
 
 ---
 
@@ -88,6 +96,7 @@ Yes. packJPG detects the SOF marker (`0xC0` baseline, `0xC1` extended sequential
 - **YCbCr 4:4:4 / 4:2:0 / 4:2:2**: supported.
 - **12-bit JPEG**: not supported. Convert to 8-bit first, or keep the original.
 - **Lossless JPEG (ITU-T T.81 Annex H)**: not supported — packJPG handles standard DCT-based JPEGs only.
+- **JPEG-LS (`.jls`)**: supported since v5.0, about 16 % smaller. See [JPEG-LS](JPEG-LS).
 - **JPEG 2000 / JPEG XR / JPEG XL**: completely different formats, not supported.
 
 ---
@@ -106,20 +115,15 @@ packJPG sits on the Pareto ratio frontier for JPEG lossless recompression.
 
 ### Is the format frozen?
 
-The v4.0 line is **format-stable since v4.0b**. v4.0c, v4.0d and v4.0e added no new format markers — `.pjg` output is byte-exact across v4.0b/c/d/e. (v4.0e added an embedding library API and a decompression guard, but nothing that touches the on-disk format.)
+In practice, yes. Every release from v4.0b to v5.0g writes the same `.pjg` bytes for the same JPEG, and reads the files of all the others. v5.0 added JPEG-LS without touching the JPEG side. See [Format and compatibility](Format-and-compatibility).
 
-A future major version (v4.1 / v5.0) could introduce a format break, but none is currently planned. The ratio plateau has been confirmed empirically (see [Comparison with other tools](Comparison-with-other-tools)) so format breaks targeting better ratios aren't on the roadmap.
+The ratio has plateaued (see [Comparison with other tools](Comparison-with-other-tools)), so no format change aimed at ratio is planned.
 
 ---
 
 ### Can I use it as a library?
 
-Yes. Build with `make lib` for a static library (`packJPGlib.a`) or `make dll` for a shared library. Headers:
-
-- `source/packjpglib.h` — static library API.
-- `source/packjpgdll.h` — shared library API.
-
-See [docs/howtocompile.md](https://github.com/YadeWira/packJPG/blob/master/docs/howtocompile.md#compiling-as-a-static-or-shared-library).
+Yes: a static library, a Linux `.so` or a Windows DLL, with a C API in `source/packjpglib.h`. See [Library API](Library-API), and on Windows read its thread-model section before linking.
 
 ---
 

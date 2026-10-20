@@ -8,7 +8,7 @@ How packJPG stacks up against the other lossless JPEG recompressors and adjacent
 
 | Tool | Ratio vs packJPG | Decode speed | Status |
 |---|---|---|---|
-| **packJPG v4.0e** | reference (-21 % vs raw JPEG) | reference | active LTS |
+| **packJPG** (v4.0b–v5.0g, same output) | reference (-21 % vs raw JPEG) | reference | maintained |
 | **Brunsli** | -1 to -2 % (worse) | 2-3× faster | actively maintained (Google) |
 | **Lepton** | ≈ identical | comparable | archived 2023 (Dropbox) |
 | **JXL `--lossless_jpeg`** | +4.27 % (worse) | n/a (different format) | actively maintained (libjxl) |
@@ -94,7 +94,7 @@ packJPG's PPM order-2 model captures (1) and most of (2). Five empirical attempt
 
 External evidence backs the plateau: the NSDI '17 Lepton paper notes Lepton is "roughly equivalent" to packJPG on ratio; JXL with its meta-adaptive context trees still trails by ~4 % on tested corpora; Brunsli explicitly accepts a ratio loss in exchange for decode speed.
 
-This is why **the v4.0 line is positioned as LTS** — the recompression ratio has plateaued, so releases focus on stability, tooling, and embedding rather than format changes. The line is format-stable since v4.0b; anything that would break the `.pjg` format would land in a future v4.1.
+This is why the format has not changed since v4.0b — the recompression ratio has plateaued, so releases (the v4.0 line, then v5.0) go to correctness, platforms and embedding rather than format changes.
 
 ---
 

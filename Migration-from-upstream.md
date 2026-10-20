@@ -1,15 +1,15 @@
 # Migration from upstream packjpg/packJPG
 
-If you've been using the original [`packjpg/packJPG`](https://github.com/packjpg/packJPG) by Matthias Stirner (last release v2.5k) and are switching to this fork (`YadeWira/packJPG`, current LTS v4.0e), here's what changes and how to handle existing archives.
+If you've been using the original [`packjpg/packJPG`](https://github.com/packjpg/packJPG) by Matthias Stirner (last release v2.5k) and are switching to this fork (`YadeWira/packJPG`, current release v5.0g), here's what changes and how to handle existing archives.
 
 ---
 
 ## TL;DR
 
-- **Existing v2.5 / v3.x `.pjg` archives:** decode them with the upstream binary or with the v3.1d build of this fork, re-encode with v4.0e. Direct decode of v2.x or v3.x by v4.0e is **not supported**.
+- **Existing v2.5 / v3.x `.pjg` archives:** decode them with the upstream binary or with the v3.1d build of this fork, re-encode with the current release. Current builds do **not** decode v2.x or v3.x files.
 - **CLI:** mostly compatible. New flags (`-th`, `-sfth`, `-fs`, `-od`, etc.) are additive; existing scripts keep working.
 - **License:** upstream is GPL-3.0; this fork is LGPL-3.0 (more permissive for static linking).
-- **Format:** v4.0e uses version byte `0x28` (= 40) plus sub-marker `0x02`. The upstream's last format used a different version byte and won't decode under v4.0e.
+- **Format:** every release since v4.0 uses version byte `0x28` (= 40), plus sub-marker `0x02` since v4.0b. The upstream's last format used a different version byte and does not decode with them.
 
 ---
 
@@ -17,32 +17,39 @@ If you've been using the original [`packjpg/packJPG`](https://github.com/packjpg
 
 The format break between v3.1d and v4.0 was intentional — v4.0 introduced cross-component DC and the new sub-marker scheme that wouldn't fit cleanly into the older header. To migrate:
 
-### Option 1 — Two-binary workflow (recommended for big archives)
+### Option 1 — Two binaries
 
-Keep an old binary on hand for decode, use v4.0e for encode going forward:
+Keep an old binary for decoding, and use the current release for encoding.
+The [v3.1d build](https://github.com/YadeWira/packJPG/releases/tag/3.1d) of
+this fork decodes both v2.5x and v3.x archives.
+
+Work in separate directories, and delete the old archive only after the new
+one has been checked: `-ver` decodes each new `.pjg` and compares it with the
+JPEG before writing it.
 
 ```sh
-# Decode legacy archive with old binary
-old_packJPG x legacy.pjg
-# Re-encode with new binary
-packJPG a legacy.jpg
-rm legacy.jpg legacy_old.pjg
+mkdir jpg new
+old_packJPG x -np -odjpg old/*.pjg      # v2.5x / v3.x archives -> JPEG
+packJPG a -ver -np -odnew jpg/*.jpg      # JPEG -> current .pjg, verified
 ```
-
-The v3.1d build of this fork is available at the [v3.1d release](https://github.com/YadeWira/packJPG/releases/tag/3.1d) and decodes both v2.5x and v3.x archives.
 
 ### Option 2 — Bulk migration script (sketch)
 
 ```sh
 #!/bin/sh
-# Migrate a directory of legacy .pjg files to v4.0e format
+# Migrate a directory of legacy .pjg files, one at a time.
+OLD=/path/to/old_packJPG
+NEW=/path/to/packJPG
+mkdir -p migrated
 for old in *.pjg; do
     base="${old%.pjg}"
-    /path/to/old_packJPG x "$old"        # → $base.jpg
-    /path/to/new_packJPG a -o "$base.jpg"   # → $base.pjg (v4.0e format)
-    rm "$base.jpg"
+    "$OLD" x -np "$old"                                  # -> $base.jpg
+    "$NEW" a -ver -np -odmigrated "$base.jpg" && rm "$base.jpg"
 done
 ```
+
+The v3.1d build takes these switches. Upstream v2.5 has no `x` command and no `-od`:
+there, run `old_packJPG file.pjg`, which decodes in place, and move the files yourself.
 
 ### Option 3 — Don't migrate
 

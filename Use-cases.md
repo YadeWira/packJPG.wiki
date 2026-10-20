@@ -11,7 +11,7 @@ When packJPG is the right tool, when it isn't, and what people actually use it f
 You have a folder of family photos, a wedding shoot, a client deliverable — JPEGs you'll keep for decades but rarely access. packJPG cuts ~20 % off the storage with bit-exact recovery on demand. Cheaper backup bills, identical originals when you need them.
 
 ```
-packJPG a -r -od /backup/photos /source/photos
+packJPG a -r -fs -od/backup/photos /source/photos
 ```
 
 ### 2. Version control of image-heavy repositories
