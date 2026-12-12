@@ -103,7 +103,7 @@ Linux x64 and ARM64 (glibc 2.35+), macOS 10.15+ (one binary for Apple Silicon an
 
 ### How does packJPG compare to Brunsli, Lepton, JXL?
 
-See [Comparison with other tools](Comparison-with-other-tools) for the full table. Short version:
+See [Comparison with other tools](Benchmarks) for the full table. Short version:
 
 - **Brunsli** is faster on decode but loses 1–2 % ratio.
 - **Lepton** matches packJPG on ratio (NSDI '17 paper). Repo archived since 2023.
@@ -117,13 +117,13 @@ packJPG sits on the Pareto ratio frontier for JPEG lossless recompression.
 
 In practice, yes. Every release from v4.0b to v5.0g writes the same `.pjg` bytes for the same JPEG, and reads the files of all the others. v5.0 added JPEG-LS without touching the JPEG side. See [Format and compatibility](Format-and-compatibility).
 
-The ratio has plateaued (see [Comparison with other tools](Comparison-with-other-tools)), so no format change aimed at ratio is planned.
+The ratio has plateaued (see [Comparison with other tools](Benchmarks)), so no format change aimed at ratio is planned.
 
 ---
 
 ### Can I use it as a library?
 
-Yes: a static library, a Linux `.so` or a Windows DLL, with a C API in `source/packjpglib.h`. See [Library API](Library-API), and on Windows read its thread-model section before linking.
+Yes: a static library, a Linux `.so` or a Windows DLL, with a C API in `source/packjpglib.h`. See [Library API](Library), and on Windows read its thread-model section before linking.
 
 ---
 

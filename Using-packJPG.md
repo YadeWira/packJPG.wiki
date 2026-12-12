@@ -1,4 +1,4 @@
-# Usage
+# Using packJPG
 
 ```
 packJPG <command> [switches] [files]
@@ -11,7 +11,7 @@ packJPG <command> [switches] [files]
 | `a` | compress JPEG and JPEG-LS files to `.pjg`; skips `.pjg` |
 | `x` | decompress `.pjg` files; skips JPEG |
 | `mix` | auto-detect each file and go whichever way applies |
-| `list` | show version and packed size of `.pjg` files, without decompressing |
+| `list`, `l` | show version and packed size of `.pjg` files, without decompressing |
 | `stats` | show JPEG info (size, dimensions, color mode) without compressing |
 
 packJPG recognizes files by content, not extension: `.jpg`, `.jls` (in builds
@@ -174,3 +174,13 @@ which `-p` lets through at the cost of byte-equality:
 
 On Windows, dragging very many files onto the executable at once can fail with
 a missing-privileges error; use the command line for large batches.
+
+## Version and exit codes
+
+`packJPG --version` prints the version and exits 0.
+
+| Code | Meaning |
+|---|---|
+| 0 | everything ok |
+| 1 | at least one file failed |
+| 2 | usage error: unknown switch, no arguments (255 before v5.0i) |

@@ -4,35 +4,36 @@
 about 20 % smaller, which decodes back to the original JPEG bit for bit. It
 does the same for JPEG-LS (`.jls`), about 16 % smaller.
 
-> **Current release:** [v5.0g](https://github.com/YadeWira/packJPG/releases/tag/v5.0g)
-> — Linux ARM64 and macOS (universal) binaries, and five decoder fixes.
+    packJPG a file.jpg     # -> file.pjg
+    packJPG x file.pjg     # -> file.jpg, the same file byte for byte
+
+> **Maintenance only.** This repository receives bug and security fixes only.
+> Its successor is **[PJA](https://github.com/YadeWira/PJA)**, more robust and
+> more secure; new development happens there.
+
+> **Current release:** [v5.0g](https://github.com/YadeWira/packJPG/releases/tag/v5.0g).
 > **Format unchanged:** `.pjg` output is byte-identical to every release since
 > v4.0b. See [Format and compatibility](Format-and-compatibility).
 
----
+## Pages
 
-## For users
+- **[Installing](Installing):** binaries, packages, checking the install
+- **[Using packJPG](Using-packJPG):** every command and switch, exit codes
+- **[What packJPG handles](What-packJPG-handles):** formats taken and refused
+- **[Benchmarks](Benchmarks):** against Brunsli, Lepton and JPEG XL
+- **[Safety and robustness](Safety-and-robustness):** what the decoder checks, and what it cannot
+- **[Reporting bugs](Reporting-bugs):** issues, and private reporting for vulnerabilities
+- **[Library](Library):** embedding packJPG; read the Windows thread-model section
+- **[Platforms](Platforms)**, **[Building](Building)**, **[Source layout](Source-layout)**
+- **[How it works](How-it-works)**
+- **[Releases](Releases):** every release, with links
+- **[FAQ](FAQ)**
 
-- **Install and quick start:** the [README](https://github.com/YadeWira/packJPG#readme)
-- **[Usage](Usage):** every command and switch, and what `-p`, `-d` and `-ver` trade off
-- **[Threading](Threading):** `-th` and `-sfth`, and how to fill a machine
-- **[JPEG-LS](JPEG-LS):** how `.jls` files are recompressed
-- **[FAQ](FAQ)** and **[Troubleshooting](Troubleshooting)**
-- **[Use cases](Use-cases):** what packJPG is good for, and what it is not
+More: [Threading](Threading) · [JPEG-LS](JPEG-LS) · [Format and compatibility](Format-and-compatibility) ·
+[Troubleshooting](Troubleshooting) · [Use cases](Use-cases) · [Migration from upstream](Migration-from-upstream)
 
-## For developers
-
-- **[Library API](Library-API):** embedding packJPG; read the Windows thread-model section
-- **[Building](Building):** compilers, targets and release scripts
-- **[Format and compatibility](Format-and-compatibility):** which build reads which file, and the version policy
-- Full build reference: [docs/howtocompile.md](https://github.com/YadeWira/packJPG/blob/master/docs/howtocompile.md)
-- Developer switches: [docs/developer.md](https://github.com/YadeWira/packJPG/blob/master/docs/developer.md)
-
-## Background
-
-- **[Comparison with other tools](Comparison-with-other-tools):** packJPG vs Brunsli, Lepton, JPEG XL
-- **[Migration from upstream](Migration-from-upstream):** coming from `packjpg/packJPG`
-- **[Release archive](Release-archive):** every release, with links
+Reference in the repository: [docs/howtocompile.md](https://github.com/YadeWira/packJPG/blob/master/docs/howtocompile.md),
+[docs/developer.md](https://github.com/YadeWira/packJPG/blob/master/docs/developer.md).
 
 ---
 
@@ -47,25 +48,6 @@ same headers, same metadata, same bytes.
 Use it when you need the original JPEG back later: archives, backups, image
 repositories, "download original" buttons. Do not use it to serve images on
 the web: browsers cannot show `.pjg`, and WebP, JPEG XL or AVIF fit that job.
-
-## Status
-
-The v5.0 line is the current long-term line. Its releases fix and add, and do
-not change the format: every release since v4.0b writes the same `.pjg`. The
-ratio has plateaued (see [Comparison with other tools](Comparison-with-other-tools)),
-so releases go to correctness, platforms and embedding.
-
-The release binaries cover Linux x64 and ARM64, macOS 10.15+ (Apple Silicon
-and Intel, one binary) and Windows 7 SP1+ (x86 and x64), all with JPEG-LS.
-
-## Reporting bugs
-
-Use the [Issues tab](https://github.com/YadeWira/packJPG/issues), with:
-
-- the packJPG version (the first line it prints)
-- OS and architecture
-- the exact command line and the full error message
-- a sample file that reproduces it, or a description if it is confidential
 
 ---
 

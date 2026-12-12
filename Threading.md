@@ -48,4 +48,4 @@ on a dual-core machine use `-th2` for batches and nothing for single files.
 ## In the library
 
 The library has the same two knobs, with different defaults (SFTH is on when
-the host has 3 or more cores). See [Library API](Library-API#threading-defaults).
+the host has 3 or more cores). See [Library API](Library#threading-defaults).

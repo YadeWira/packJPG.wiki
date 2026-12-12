@@ -1,4 +1,4 @@
-# Release archive
+# Releases
 
 Historical release index for `YadeWira/packJPG`. Each entry links to the GitHub release page (with downloadable binaries) and summarizes what shipped.
 

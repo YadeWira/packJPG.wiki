@@ -1,4 +1,4 @@
-# Library API
+# Library
 
 packJPG builds as a library with a C API, for embedding in archivers, image
 tools, servers. It writes and reads the same `.pjg` as the command line, and

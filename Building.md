@@ -15,7 +15,7 @@ This page is the short version.
 
 For Windows, use the **`-posix`** mingw driver, not the plain alias: the
 plain one lacks `std::async`/`std::future` on some distributions, and a
-win32-model library hangs or crashes its host. See [Library API](Library-API#windows-the-thread-model).
+win32-model library hangs or crashes its host. See [Library API](Library#windows-the-thread-model).
 
 On Debian/Ubuntu, everything for the release set:
 

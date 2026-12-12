@@ -1,4 +1,4 @@
-# Comparison with other tools
+# Benchmarks
 
 How packJPG stacks up against the other lossless JPEG recompressors and adjacent codecs. Numbers below are measured on a representative 6-file / ~3.7 MB JPEG corpus; use them as ballpark — your mileage will vary by content.
 
