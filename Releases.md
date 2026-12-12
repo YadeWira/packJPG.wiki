@@ -10,7 +10,8 @@ For full changelog prose, see [`CHANGELOG.md`](https://github.com/YadeWira/packJ
 
 | Version | Date | Highlights |
 |---|---|---|
-| [**v5.0g**](https://github.com/YadeWira/packJPG/releases/tag/v5.0g) | 2026-10-19 | **Linux ARM64** and **macOS** (universal) release binaries, with JPEG-LS. Five decoder fixes: a one-bit-corrupt `.pjg` could write through a null pointer or read past the heap; truncated files decoded to another JPEG; unchecked settings block; two out-of-range reads when compressing; `-sfth` short reads. **Latest release.** |
+| [**v5.0h**](https://github.com/YadeWira/packJPG/releases/tag/v5.0h) | 2026-12-12 | **Security:** a crafted JPEG-LS `.pjg` could make the decoder read past heap buffers; the recipe is now checked against its template and pixels. 9..16-bit JPEG-LS is refused at compression. Format unchanged. **Latest release.** |
+| [v5.0g](https://github.com/YadeWira/packJPG/releases/tag/v5.0g) | 2026-10-19 | **Linux ARM64** and **macOS** (universal) release binaries, with JPEG-LS. Five decoder fixes: a one-bit-corrupt `.pjg` could write through a null pointer or read past the heap; truncated files decoded to another JPEG; unchecked settings block; two out-of-range reads when compressing; `-sfth` short reads. |
 | [v5.0f](https://github.com/YadeWira/packJPG/releases/tag/v5.0f) | 2026-08-25 | Out-of-range reads in the decoder; coefficient validation, which existed, now also runs when decoding. |
 | [v5.0e](https://github.com/YadeWira/packJPG/releases/tag/v5.0e) | 2026-08-18 | `-sfth` wrote files that could not be decompressed; a corrupt `.pjg` could spin the decoder forever; `list` accepted files the decoder rejects. |
 | [v5.0d](https://github.com/YadeWira/packJPG/releases/tag/v5.0d) | 2026-08-11 | Build guard against the MinGW thread-model mismatch that hangs hosts of the static library; `-dry` says it wrote nothing. |
