@@ -10,7 +10,9 @@ For full changelog prose, see [`CHANGELOG.md`](https://github.com/YadeWira/packJ
 
 | Version | Date | Highlights |
 |---|---|---|
-| [**v5.0h**](https://github.com/YadeWira/packJPG/releases/tag/v5.0h) | 2026-12-12 | **Security:** a crafted JPEG-LS `.pjg` could make the decoder read past heap buffers; the recipe is now checked against its template and pixels. 9..16-bit JPEG-LS is refused at compression. Format unchanged. **Latest release.** |
+| [**v5.0j**](https://github.com/YadeWira/packJPG/releases/tag/v5.0j) | 2026-12-13 | **Security:** two out-of-range accesses on crafted input: a progressive arithmetic-coded scan with Ss=0 and Se>0 (stack overflow when decoding a crafted `.pjg`), and a damaged Huffman table giving a DC category above 16. Also includes v5.0i: CLI aligned with packMP3 and packPNG (`--version`, `l`, `-h`/`--help`, exit 2 on usage errors). Format unchanged. **Latest release.** |
+| v5.0i | 2026-12-12 | Tag only, never released (superseded by v5.0j). |
+| [v5.0h](https://github.com/YadeWira/packJPG/releases/tag/v5.0h) | 2026-12-12 | **Security:** a crafted JPEG-LS `.pjg` could make the decoder read past heap buffers; the recipe is now checked against its template and pixels. 9..16-bit JPEG-LS is refused at compression. Format unchanged. |
 | [v5.0g](https://github.com/YadeWira/packJPG/releases/tag/v5.0g) | 2026-10-19 | **Linux ARM64** and **macOS** (universal) release binaries, with JPEG-LS. Five decoder fixes: a one-bit-corrupt `.pjg` could write through a null pointer or read past the heap; truncated files decoded to another JPEG; unchecked settings block; two out-of-range reads when compressing; `-sfth` short reads. |
 | [v5.0f](https://github.com/YadeWira/packJPG/releases/tag/v5.0f) | 2026-08-25 | Out-of-range reads in the decoder; coefficient validation, which existed, now also runs when decoding. |
 | [v5.0e](https://github.com/YadeWira/packJPG/releases/tag/v5.0e) | 2026-08-18 | `-sfth` wrote files that could not be decompressed; a corrupt `.pjg` could spin the decoder forever; `list` accepted files the decoder rejects. |

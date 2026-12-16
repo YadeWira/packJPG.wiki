@@ -15,6 +15,8 @@ Each of these ends with a message and exit code 1, never a crash:
 | A decoder that stops making progress | rejected instead of looping |
 | Declared sizes (`-sfth` blobs, JPEG-LS recipe and JXL blob) beyond the limit, or a short read | rejected |
 | JPEG-LS recipe that disagrees with its template or its pixels | rejected (v5.0h) |
+| Progressive scan with Ss=0 and Se>0 (the DC scan is Ss=Se=0) | rejected (v5.0j) |
+| DC category above 16 from a damaged Huffman table | rejected as a decode error (v5.0j) |
 | Output larger than `-maxout` (default 256 MB) | rejected, against decompression bombs |
 
 ## How it is tested

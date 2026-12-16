@@ -4,7 +4,7 @@
 
 Open an [issue](https://github.com/YadeWira/packJPG/issues) with:
 
-- the packJPG version (the first line it prints; from v5.0i also `packJPG --version`)
+- the packJPG version (`packJPG --version`)
 - OS and architecture
 - the exact command line and the full error message
 - a sample file that reproduces it, or a description if it is confidential

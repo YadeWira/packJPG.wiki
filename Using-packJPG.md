@@ -11,7 +11,7 @@ packJPG <command> [switches] [files]
 | `a` | compress JPEG and JPEG-LS files to `.pjg`; skips `.pjg` |
 | `x` | decompress `.pjg` files; skips JPEG |
 | `mix` | auto-detect each file and go whichever way applies |
-| `list` (`l` from v5.0i) | show version and packed size of `.pjg` files, without decompressing |
+| `list` (`l`) | show version and packed size of `.pjg` files, without decompressing |
 | `stats` | show JPEG info (size, dimensions, color mode) without compressing |
 
 packJPG recognizes files by content, not extension: `.jpg`, `.jls` (in builds
@@ -177,10 +177,10 @@ a missing-privileges error; use the command line for large batches.
 
 ## Version and exit codes
 
-From v5.0i, `packJPG --version` prints the version and exits 0.
+`packJPG --version` prints the version and exits 0; `-h` and `--help` print the help and exit 0.
 
 | Code | Meaning |
 |---|---|
 | 0 | everything ok |
 | 1 | at least one file failed |
-| 2 | usage error: unknown switch, no arguments (from v5.0i; earlier releases exit 255) |
+| 2 | usage error: unknown switch, no arguments (releases before v5.0i exit 255) |

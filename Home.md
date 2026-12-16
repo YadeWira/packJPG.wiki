@@ -11,7 +11,7 @@ does the same for JPEG-LS (`.jls`), about 16 % smaller.
 > Its successor is **[PJA](https://github.com/YadeWira/PJA)**, more robust and
 > more secure; new development happens there.
 
-> **Current release:** [v5.0h](https://github.com/YadeWira/packJPG/releases/tag/v5.0h), a security fix for JPEG-LS.
+> **Current release:** [v5.0j](https://github.com/YadeWira/packJPG/releases/tag/v5.0j), security fixes for crafted input.
 > **Format unchanged:** `.pjg` output is byte-identical to every release since
 > v4.0b. See [Format and compatibility](Format-and-compatibility).
 

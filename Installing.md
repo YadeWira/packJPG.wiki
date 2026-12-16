@@ -34,7 +34,7 @@ xattr -d com.apple.quarantine packJPG_macos
 ## Checking the install
 
 ```bash
-packJPG                                              # no arguments: the first line shows the version
+packJPG --version
 packJPG a -np some.jpg && packJPG x -np -o some.pjg   # compress, then decompress it back
 ```
 
